@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/item_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/PNG/Tiles/Tilemap/tilemap_packed.png" id="2_tiles"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_item"]
+atlas = ExtResource("2_tiles")
+region = Rect2(96, 192, 16, 16)
+filter_clip = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 9.0
+
+[node name="ItemPickup" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 5)
+color = Color(0.2196, 0.1686, 0.2431, 0.35)
+polygon = PackedVector2Array(-5, 0, -3, -2, 3, -2, 5, 0, 3, 2, -3, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = SubResource("AtlasTexture_item")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
